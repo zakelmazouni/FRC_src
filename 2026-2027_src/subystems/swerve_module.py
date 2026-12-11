@@ -40,9 +40,6 @@ class SwerveModule:
         config.encoder.positionConversionFactor(ModuleConstants.D_ENCODER_POSITION_FACTOR)
         config.encoder.velocityConversionFactor(ModuleConstants.D_ENCODER_VELOCITY_FACTOR)
 
-        #eventually implement PID gains, possibly output range
-
-
         config.closedLoop.setFeedbackSensor(
 
             rev.FeedbackSensor.kPrimaryEncoder
