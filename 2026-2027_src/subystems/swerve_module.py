@@ -36,8 +36,8 @@ class SwerveModule:
         config.smartCurrentLimit(ModuleConstants.D_MOTOR_CURRENT_LIMIT)
         config.inverted(False)
 
-        #config.encoder.positionConversionFactor(ModuleConstants.D_ENCODER_POSITION_FACTOR)
-        #config.encoder.velocityConversionFactor(ModuleConstants.D_ENCODER_VELOCITY_FACTOR)
+        config.encoder.positionConversionFactor(ModuleConstants.D_ENCODER_POSITION_FACTOR)
+        config.encoder.velocityConversionFactor(ModuleConstants.D_ENCODER_VELOCITY_FACTOR)
 
         #eventually implement PID gains, possibly output range
 
@@ -48,6 +48,15 @@ class SwerveModule:
             rev.PersistMode.kNoPersistParameters
 
         )
+
+        config.closedLoop.setFeedBackSensor(
+
+            rev.FeedbackSensor.kPrimaryEncoder
+
+        )
+
+        config.closedLoop.pid(ModuleConstants.D_KP, ModuleConstants.D_KI, ModuleConstants.D_KD)
+        config.closedLoop.outputRange(ModuleConstants.D_MIN_OUTPUT, ModuleConstants.D_MAX_OUTPUT)
 
 
     def configure_turn_motor(self):
