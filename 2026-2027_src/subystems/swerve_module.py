@@ -1,4 +1,5 @@
 from wpimath.kinematics import SwerveModuleState
+from wpimath.geometry import Rotation2D
 from constants import DriveConstants, ModuleConstants
 import rev, math
 
@@ -90,9 +91,14 @@ class SwerveModule:
         )
 
 
-
     def get_state(self) -> SwerveModuleState:
-        pass
+
+        speed = self.drive_encoder.getVelocity()
+        angle = self.turn_encoder.getPosition()
+        corrected_angle = (angle - self.angular_offset)
+
+        return SwerveModuleState(speed, Rotation2D(corrected_angle))
+
 
     def set_desired_state(self, desired_state: SwerveModuleState):
         pass
