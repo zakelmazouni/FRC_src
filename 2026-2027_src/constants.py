@@ -2,7 +2,13 @@ import math
 
 class DriveConstants:
 
-    #wheel canIDs
+    """
+    wheel canIDs
+    basically where a wheel is plugged into PDH
+    code will tell where to send power to move wheels
+    
+    """
+
     FRONT_LEFT_DRIVE_ID = 21
     FRONT_LEFT_TURN_ID = 3
 
@@ -14,6 +20,12 @@ class DriveConstants:
 
     BACK_RIGHT_DRIVE_ID = 7
     BACK_RIGHT_TURN_ID = 1
+
+    """
+
+    chassis measurements 
+    
+    """
 
     WHEEL_BASE = 0.6604
     TRACK_WIDTH = 0.7493
